@@ -1,4 +1,6 @@
-There are a number of utilities that help make Ionic Framework work better. This guide will go over how each utility works and the role they play in making Ionic Framework function.
+There are a number of utilities that help make Ionic Framework work better. If you are building with Ionic Framework, you should not need to worry about managing these utilities in your app. However, if you are trying to investigate a bug or make a contribution to Ionic Framework, it would be good to have a working knowledge of some of these utilities.
+
+This guide will go over how each utility works and the role they play in making Ionic Framework function.
 
 ## Input Shims
 
