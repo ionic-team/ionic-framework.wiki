@@ -30,3 +30,14 @@
 
   - [Overview](./Converting-Scoped-to-Shadow)
 </details>
+
+<details>
+  <summary>Utilities</summary>
+
+  - [Overview](./Utilities)
+  * [Input Shims](./Utilities#input-shims)
+    - [Hide Caret](./Utilities#hide-caret)
+    - [Input Blurring](./Utilities#input-blurring)
+    - [Scroll Assist](./Utilities#scroll-assist)
+    - [Scroll Padding](./Utilities#scroll-padding)
+</details>
