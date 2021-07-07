@@ -11,3 +11,10 @@
   - [Example Components](./Button-States#example-components)
   - [References](./Button-States#references)
 </details>
+
+<details>
+  <summary>Accessibility</summary>
+
+  - [Checkbox](./Accessibility#checkbox)
+  - [Switch](./Accessibility#switch)
+</details>
