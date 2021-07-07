@@ -1,4 +1,6 @@
-* [Button States](./Button-States)
+<details>
+  <summary>Button States</summary>
+
   - [Component Structure](./Button-States#component-structure)
   - [Activated](./Button-States#activated)
   - [Disabled](./Button-States#disabled)
@@ -7,3 +9,4 @@
   - [Ripple Effect](./Button-States#ripple-effect)
   - [Example Components](./Button-States#example-components)
   - [References](./Button-States#references)
+</details>
