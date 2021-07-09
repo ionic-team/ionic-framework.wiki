@@ -1,5 +1,19 @@
 ## Accessibility
 
+### Item
+
+#### Example Components
+
+- [ion-item](https://github.com/ionic-team/ionic/tree/master/core/src/components/item)
+
+#### Usage with Form Components
+
+When using form components such as `ion-input` or `ion-toggle` inside of `ion-item`, setting `disabled="true"` on the form component will disable the entire `ion-item`. Both the form component and the label will have a lower opacity and will not receive pointer events.
+
+However, just doing that is not enough as screen readers do not know that the form component associated with the `ion-label` is disabled. The reason for this is the `disabled` property on a Web Component such as `ion-toggle` is not the same as the [disabled Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled). This disabled attribute is only supported on certain HTML elements, not Web Components. As a result, we need to set `aria-disabled="true"` on the `ion-item` so that the screen reader knows that the item as well as its label and form component are disabled.
+
+How does `ion-item` know when to apply `aria-disabled`? `ion-item` listens for the `ionStyle` event emitted from any of the form components. The form components indicate whether or not the component is disabled. For example, here is the relevant code for `ion-toggle`: https://github.com/ionic-team/ionic-framework/blob/master/core/src/components/toggle/toggle.tsx#L127-L131. `ion-item` looks for this to determine whether or not to set `aria-disabled`.
+
 ### Checkbox
 
 #### Example Components
