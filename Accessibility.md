@@ -1,19 +1,5 @@
 ## Accessibility
 
-### Item
-
-#### Example Components
-
-- [ion-item](https://github.com/ionic-team/ionic/tree/master/core/src/components/item)
-
-#### Usage with Form Components
-
-When using form components such as `ion-input` or `ion-toggle` inside of `ion-item`, setting `disabled="true"` on the form component will disable the entire `ion-item`. Both the form component and the label will have a lower opacity and will not receive pointer events.
-
-However, just doing that is not enough as screen readers do not know that the form component associated with the `ion-label` is disabled. The reason for this is the `disabled` property on a Web Component such as `ion-toggle` is not the same as the [disabled Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled). This disabled attribute is only supported on certain HTML elements, not Web Components. As a result, we need to set `aria-disabled="true"` on the `ion-item` so that the screen reader knows that the item as well as its label and form component are disabled.
-
-How does `ion-item` know when to apply `aria-disabled`? `ion-item` listens for the `ionStyle` event emitted from any of the form components. The form components indicate whether or not the component is disabled. For example, here is the relevant code for `ion-toggle`: https://github.com/ionic-team/ionic-framework/blob/master/core/src/components/toggle/toggle.tsx#L127-L131. `ion-item` looks for this to determine whether or not to set `aria-disabled`.
-
 ### Checkbox
 
 #### Example Components
@@ -139,6 +125,29 @@ currently on a checkbox inside of a checkbox
 
 This is a compromise we have to make in order for it to work with the other screen readers & Safari.
 
+### Item
+
+#### Example Components
+
+- [ion-item](https://github.com/ionic-team/ionic/tree/master/core/src/components/item)
+
+#### Usage with Form Components
+
+When using form components such as `ion-input` or `ion-toggle` inside of `ion-item`, setting `disabled="true"` on the form component will disable the entire `ion-item`. Both the form component and the label will have a lower opacity and will not receive pointer events.
+
+However, just doing that is not enough as screen readers do not know that the form component associated with the `ion-label` is disabled. The reason for this is the `disabled` property on a Web Component such as `ion-toggle` is not the same as the [disabled Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/disabled). This disabled attribute is only supported on certain HTML elements, not Web Components. As a result, we need to set `aria-disabled="true"` on the `ion-item` so that the screen reader knows that the item as well as its label and form component are disabled.
+
+How does `ion-item` know when to apply `aria-disabled`? `ion-item` listens for the `ionStyle` event emitted from any of the form components. The form components indicate whether or not the component is disabled. For example, here is the relevant code for `ion-toggle`: https://github.com/ionic-team/ionic-framework/blob/master/core/src/components/toggle/toggle.tsx#L127-L131. `ion-item` looks for this to determine whether or not to set `aria-disabled`.
+
+### Select
+
+#### Example Components
+
+- [ion-select](https://github.com/ionic-team/ionic-framework/blob/master/core/src/components/select/select.tsx)
+
+#### Labels
+
+When used inside of `ion-item`, most form components are automatically associated with the corresponding `ion-label` by adding an `id` to the label and then setting `aria-labelledby` on the form component. `ion-select` is a different story as we need to have screen readers announce both the label value as well as the text of any selected options within `ion-select`. As a result, we set an `aria-label` on the `ion-select` which contains the label text as well as the text of any selected options. If there are no selected options, the placeholder text is used instead.
 
 ### Switch
 
@@ -269,13 +278,3 @@ You are currently on a switch. To select or deselect this checkbox, press Contro
 ```
 
 There is a WebKit bug open for this: https://bugs.webkit.org/show_bug.cgi?id=196354
-
-### Select
-
-#### Example Components
-
-- [ion-select](https://github.com/ionic-team/ionic-framework/blob/master/core/src/components/select/select.tsx)
-
-#### Labels
-
-When used inside of `ion-item`, most form components are automatically associated with the corresponding `ion-label` by adding an `id` to the label and then setting `aria-labelledby` on the form component. `ion-select` is a different story as we need to have screen readers announce both the label value as well as the text of any selected options within `ion-select`. As a result, we set an `aria-label` on the `ion-select` which contains the label text as well as the text of any selected options. If there are no selected options, the placeholder text is used instead.
