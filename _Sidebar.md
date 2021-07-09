@@ -16,6 +16,8 @@
   <summary>Accessibility</summary>
 
   - [Checkbox](./Accessibility#checkbox)
+  - [Item](./Accessibility#item)
+  - [Select](./Accessibility#select)
   - [Switch](./Accessibility#switch)
 </details>
 
