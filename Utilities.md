@@ -2,6 +2,14 @@ There are a number of utilities that help make Ionic Framework work better. If y
 
 This guide will go over how each utility works and the role they play in making Ionic Framework function.
 
+## Tap Click
+
+The tap click utility can be found at `core/src/utils/tap-click` and serves two purposes. The first purpose is to activate the ripple effect on Ionic components that use `<ion-ripple-effect>`. The second purpose is to add the `.ion-activated` class to Ionic components that have `.ion-activatable`. This gives the visual indication that a component is being pressed or clicked.
+
+Normally, you could use the `:active` psuedo class to set an element's active state, but browser engines such as WebKit on iOS do not set the `:active` pseudo class (see: [Apple Developer - Highlighting Elements](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/AdjustingtheTextSize/AdjustingtheTextSize.html)). One way to work around this is to add an empty `touchstart` event listener to the component, but this would require us to add a `touchstart` event listener to each component, introducing a performance overhead. As of 2021, using `touch-action` does not resolve this issue either.
+
+Since we already use tap click to add the ripple effect, we were able to create an "activated" behavior that is consistent across all browser engines without adding a significant performance overhead.
+
 ## Input Shims
 
 Our input shims can be found at `core/src/utils/input-shims`. These shims are enabled inside of the `ion-app` component, meaning you need to use `ion-app` in order to have these utilities activate. The main entry point for these utilities can be found in the `startInputShims` function in `core/src/utils/input-shims/input-shims.ts`. Below lists all of the shims we use.
