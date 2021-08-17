@@ -10,6 +10,8 @@ Normally, you could use the `:active` psuedo class to set an element's active st
 
 Since we already use tap click to add the ripple effect, we were able to create an "activated" behavior that is consistent across all browser engines without adding a significant performance overhead.
 
+By default, the `.ion-activated` class is removed after a timeout. This is done to ensure that the activated indicator is visible enough for users to notice.  The `.ion-activatable-instant` class can be added to elements to bypass this timeout.
+
 ## Input Shims
 
 Our input shims can be found at `core/src/utils/input-shims`. These shims are enabled inside of the `ion-app` component, meaning you need to use `ion-app` in order to have these utilities activate. The main entry point for these utilities can be found in the `startInputShims` function in `core/src/utils/input-shims/input-shims.ts`. Below lists all of the shims we use.
