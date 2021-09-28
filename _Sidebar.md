@@ -37,6 +37,7 @@
   <summary>Utilities</summary>
 
   - [Overview](./Utilities)
+  - [Focus Visible](./Utilities/#focus-visible)
   - [Tap Click](./Utilities#tap-click)
   * [Input Shims](./Utilities#input-shims)
     - [Hide Caret](./Utilities#hide-caret)
